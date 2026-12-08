@@ -1,4 +1,4 @@
-const CACHE='kip-sandwich-panel-v5';
+const CACHE='kip-sandwich-panel-v7';
 const FONTS='kip-fonts-v1';
 const FONT_CSS='https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
@@ -14,5 +14,5 @@ self.addEventListener('fetch',e=>{
   if(u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com'){
     e.respondWith(caches.open(FONTS).then(c=>c.match(e.request.url).then(hit=>hit||fetch(e.request).then(res=>{c.put(e.request.url,res.clone());return res}))));return}
   if(u.origin!==location.origin)return;
-  e.respondWith(fetch(e.request).then(res=>{const c=res.clone();caches.open(CACHE).then(x=>x.put(e.request,c));return res}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html'))));
+  e.respondWith(fetch(e.request).then(res=>{if(!res.ok)throw new Error('bad response');const c=res.clone();caches.open(CACHE).then(x=>x.put(e.request,c));return res}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html'))));
 });
